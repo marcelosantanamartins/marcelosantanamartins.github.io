@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marcelo Santana Martins | Engenheiro de Software</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+            },
+            colors: {
+              primary: "#1f2937",
+              secondary: "#4F46E5",
+              accent: "#2563EB",
+            },
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+      @layer utilities {
+        .gradient-border {
+          @apply relative;
+        }
+        .gradient-border::after {
+          content: "";
+          @apply absolute bottom-0 left-0 w-24 h-1 bg-gradient-to-r from-purple-500 to-indigo-500;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-200 font-sans pt-72"
+  >
+    <div id="header-container"></div>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-12">
+      <section
+        id="sobre"
+        class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 shadow-2xl border border-gray-200 dark:border-gray-700"
+      >
+        <h2
+          class="text-4xl font-extrabold gradient-border pb-4 mb-6 text-gray-800 dark:text-indigo-400 tracking-wide"
+        >
+          Sobre Mim
+        </h2>
+        <p class="text-lg mb-6 leading-relaxed">
+          Sou um Engenheiro de Software apaixonado por criar soluções inovadoras. Com experiência em desenvolvimento full-stack, 
+          automação de testes e metodologias ágeis, estou sempre buscando aprender e aplicar as melhores práticas de desenvolvimento 
+          para entregar produtos de qualidade.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <span
+            class="px-4 py-2 rounded-full text-white text-sm font-medium shadow-md flex items-center gap-2"
+            style="background-color: #512BD4;"
+          >
+            <i class="fa-brands fa-microsoft"></i> .NET
+          </span>
+          <span
+            class="px-4 py-2 rounded-full text-white text-sm font-medium shadow-md flex items-center gap-2"
+            style="background-color: #239120;"
+          >
+            <i class="fa-solid fa-code"></i> C#
+          </span>
+          <span
+            class="px-4 py-2 rounded-full text-white text-sm font-medium shadow-md flex items-center gap-2"
+            style="background-color: #4FC08D;"
+          >
+            <i class="fa-brands fa-vuejs"></i> Vue.js
+          </span>
+          <span
+            class="px-4 py-2 rounded-full text-white text-sm font-medium shadow-md flex items-center gap-2"
+            style="background-color: #D32F2F;"
+          >
+            <i class="fa-brands fa-java"></i> Java
+          </span>
+          <span
+            class="px-4 py-2 rounded-full text-white text-sm font-medium shadow-md flex items-center gap-2"
+            style="background-color: #6DB33F;"
+          >
+            <i class="fa-solid fa-leaf"></i> Spring Boot
+          </span>
+          <span
+            class="px-4 py-2 rounded-full text-white text-sm font-medium shadow-md flex items-center gap-2"
+            style="background-color: #F7DF1E;"
+          >
+            <i class="fa-brands fa-js"></i> JavaScript
+          </span>
+          <span
+            class="px-4 py-2 rounded-full text-white text-sm font-medium shadow-md flex items-center gap-2"
+            style="background-color: #61DAFB;"
+          >
+            <i class="fa-brands fa-react"></i> React
+          </span>
+          <span
+            class="px-4 py-2 rounded-full text-white text-sm font-medium shadow-md flex items-center gap-2"
+            style="background-color: #2496ED;"
+          >
+            <i class="fa-brands fa-docker"></i> Docker
+          </span>
+          <span
+            class="px-4 py-2 rounded-full text-white text-sm font-medium shadow-md flex items-center gap-2"
+            style="background-color: #00758F;"
+          >
+            <i class="fa-solid fa-database"></i> MySQL
+          </span>
+        </div>
+      </section>
+
+      <section
+        id="projetos"
+        class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 shadow-2xl border border-gray-200 dark:border-gray-700"
+      >
+        <h2
+          class="text-4xl font-extrabold gradient-border pb-4 mb-6 text-gray-800 dark:text-indigo-400 tracking-wide"
+        >
+          Projetos
+        </h2>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div
+            class="bg-white dark:bg-gray-700 p-6 rounded-xl hover:shadow-xl transition-all border border-gray-200 dark:border-gray-600"
+          >
+            <h3
+              class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-300"
+            >
+              Indicadores para Nelogica Profit
+            </h3>
+            <p class="mb-4 text-gray-600 dark:text-gray-300">
+              Desenvolvi alguns indicadores e regraas de colocaração que facilitam as operações.
+            </p>
+            <a
+              href="indicador-nelogica.html"
+              class="inline-flex items-center text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+            >
+              Ver projeto
+              <svg
+                class="w-4 h-4 ml-2"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                ></path>
+              </svg>
+            </a>
+          </div>          
+        </div>
+      </section>
+
+      <section
+        id="contato"
+        class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 shadow-2xl border border-gray-200 dark:border-gray-700"
+      >
+        <h2
+          class="text-4xl font-extrabold gradient-border pb-4 mb-6 text-gray-800 dark:text-indigo-400 tracking-wide"
+        >
+          Contato
+        </h2>
+        <p class="text-lg mb-6 leading-relaxed">
+          Estou sempre aberto a novas oportunidades e projetos desafiadores. Entre
+          em contato comigo através das redes sociais ou envie um e-mail
+          diretamente.
+        </p>
+      </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script>
+      fetch("header.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("header-container").innerHTML = data;
+        });
+
+      fetch("footer.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("footer-container").innerHTML = data;
+          initializeTheme();
+        });
+
+      function initializeTheme() {
+        const themeToggle = document.getElementById("theme-toggle");
+        const themeIcon = document.getElementById("theme-icon");
+
+        let currentTheme = localStorage.getItem("theme");
+        if (!currentTheme) {
+          currentTheme = "dark";
+          localStorage.setItem("theme", "dark");
+        }
+
+        if (currentTheme === "dark") {
+          document.documentElement.classList.add("dark");
+          themeIcon.classList.remove("fa-moon");
+          themeIcon.classList.add("fa-sun");
+        } else {
+          document.documentElement.classList.remove("dark");
+          themeIcon.classList.remove("fa-sun");
+          themeIcon.classList.add("fa-moon");
+        }
+
+        themeToggle.addEventListener("click", () => {
+          document.documentElement.classList.toggle("dark");
+          if (document.documentElement.classList.contains("dark")) {
+            themeIcon.classList.remove("fa-moon");
+            themeIcon.classList.add("fa-sun");
+            localStorage.setItem("theme", "dark");
+          } else {
+            themeIcon.classList.remove("fa-sun");
+            themeIcon.classList.add("fa-moon");
+            localStorage.setItem("theme", "light");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Cores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ececec, #f5f5f5);
+            margin: 0;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            letter-spacing: -0.1rem;
+            margin: -10px 0 20px;
+        }
+        .color-picker-container {
+            position: relative;
+            display: inline-block;
+        }
+        .color-picker-container input[type="color"] {
+            opacity: 0;
+            width: 120px;
+            height: 120px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            cursor: pointer;
+        }
+        .color-picker-container label {
+            display: inline-block;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #071275, #1c3283, #4547d1);
+            border-radius: 50%;
+            line-height: 120px;
+            text-align: center;
+            font-size: 15px;
+            color: white;
+            border: 4px solid white;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        .color-picker-container label:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        .result-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .result-row {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 18px;            
+            color: #333;
+        }
+        .result-row span {
+            font-size: 13px;
+            width: 50px;
+            text-align: left;
+        }
+        .result-row span:first-child {
+            font-weight: bold;
+            padding-right: 5px;
+            width: 100px;
+        }
+        .result-row span:last-child {
+            font-weight: bold;
+            padding-left: 5px;
+            text-align: left;
+        }
+        .copy-icon {
+            width: 14px;
+            height: 14px;
+            margin-left:15px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            filter: grayscale(100%);
+        }
+        .copy-icon:hover {
+            transform: scale(1.1);
+        }
+        .color-display {
+            width: 190px;
+            height: 50px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Conversor de Cores</h1>
+        <div class="color-picker-container">
+            <label for="colorPicker">Clique aqui</label>
+            <input type="color" id="colorPicker" />
+        </div>
+        <div class="result-container" id="resultContainer">
+            <div class="result-row">                
+                <!-- Div que exibe a cor selecionada -->
+                <div id="colorDisplay" class="color-display"></div>
+            </div>
+            <div class="result-row">
+                <span>Hexadecimal:</span>
+                <span id="hexValue">#000000</span>
+                <img src="https://img.icons8.com/ios/50/4a4a4a/copy.png" width="10" alt="Copiar" class="copy-icon" onclick="copyToClipboard('#hexValue')" />
+            </div>
+            <div class="result-row">
+                <span>Decimal:</span>
+                <span id="decimalValue">0</span>
+                <img src="https://img.icons8.com/ios/50/4a4a4a/copy.png" alt="Copiar" class="copy-icon" onclick="copyToClipboard('#decimalValue')" />
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('colorPicker').addEventListener('input', convertToDecimal);
+
+        function convertToDecimal() {
+            const colorPicker = document.getElementById('colorPicker');
+            const hexValue = colorPicker.value.substring(1); // Remove o '#' do início
+            const decimalValue = parseInt(hexValue, 16);
+            document.getElementById('hexValue').textContent = '#' + hexValue;
+            document.getElementById('decimalValue').textContent = decimalValue;
+            document.getElementById('resultContainer').style.display = 'flex';
+            document.getElementById('colorDisplay').style.background = colorPicker.value;
+        }
+
+        function copyToClipboard(elementId) {
+            const text = document.querySelector(elementId).textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copiado para a área de transferência!');
+            }).catch(err => {
+                alert('Erro ao copiar: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
