@@ -1,241 +1,407 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sistema de Automação de Testes | Marcelo Santana Martins</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta
+      name="description"
+      content="Indicadores, regras de coloração e robôs em NTSL para Nelogica Profit desenvolvidos por Marcelo Santana Martins."
+    />
+    <meta name="author" content="Marcelo Santana Martins" />
+    <meta name="theme-color" content="#0b1120" />
+
+    <title>Indicadores para Nelogica Profit | Marcelo Santana Martins</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1120'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='48' fill='%2338bdf8'>MM</text></svg>"
     />
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Poppins", "sans-serif"],
-            },
-            colors: {
-              primary: "#1f2937",
-              secondary: "#4F46E5",
-              accent: "#2563EB",
-            },
-          },
-        },
-      };
-    </script>
-    <style type="text/tailwindcss">
-      @layer utilities {
-        .gradient-border {
-          @apply relative;
-        }
-        .gradient-border::after {
-          content: "";
-          @apply absolute bottom-0 left-0 w-24 h-1 bg-gradient-to-r from-purple-500 to-indigo-500;
-        }
+
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .page-hero {
+        padding: 7.5rem 0 3rem;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: var(--accent);
+        margin-bottom: 1.25rem;
+        transition: opacity var(--transition);
+      }
+
+      .back-link:hover {
+        opacity: 0.8;
+      }
+
+      .preview-box {
+        width: 100%;
+        height: 220px;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        margin-bottom: 1.15rem;
+        cursor: zoom-in;
+        background: var(--bg-elevated);
+      }
+
+      .preview-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .preview-box:hover img {
+        transform: scale(1.03);
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(11, 17, 32, 0.88);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        z-index: 200;
+      }
+
+      .lightbox.is-open {
+        display: flex;
+      }
+
+      .lightbox-inner {
+        position: relative;
+        max-width: 960px;
+        width: 100%;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.75rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      .lightbox-inner img {
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-sm);
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: -0.75rem;
+        right: -0.75rem;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text);
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .lightbox-close:hover {
+        border-color: var(--border-hover);
+        color: var(--accent);
       }
     </style>
   </head>
-  <body
-    class="bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-200 font-sans"
-  >
-    <div id="header-container"></div>
+  <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-    <main class="max-w-6xl mx-auto px-4 py-12 space-y-12 pt-80 mb-16">
-      <section
-        class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 shadow-2xl border border-gray-200 dark:border-gray-700"
-      >
-        <h2
-          class="text-4xl font-extrabold gradient-border pb-4 mb-6 text-gray-800 dark:text-indigo-400 tracking-wide"
-        >
-          Indicadores para Nelogica Profit
-        </h2>
-        <p class="text-lg mb-0 leading-relaxed">
-          Este projeto tem como objetivo auxiliar operadores na realização de operações de daytrade e swing trade, 
-          fornecendo indicadores e regras de colocação precisas para a tomada de decisão e otimização das estratégias 
-          de compra e venda.
-        </p>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">MM</span>
+          <span>marcelo.martins</span>
+        </a>
+
+        <div class="nav-group">
+          <nav class="desktop-nav" aria-label="Navegação principal">
+            <a href="index.html#sobre">Sobre</a>
+            <a href="index.html#experiencia">Experiência</a>
+            <a href="index.html#formacao">Formação</a>
+            <a href="index.html#projetos">Projetos</a>
+            <a href="index.html#contato">Contato</a>
+          </nav>
+
+          <div class="header-actions">
+            <button
+              id="themeToggle"
+              class="icon-btn"
+              type="button"
+              aria-label="Alternar tema claro e escuro"
+              title="Alternar tema"
+            >
+              <svg
+                id="sunIcon"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path
+                  stroke-linecap="round"
+                  d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                ></path>
+              </svg>
+              <svg
+                id="moonIcon"
+                style="display: none"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"
+                ></path>
+              </svg>
+            </button>
+
+            <button
+              id="menuBtn"
+              class="icon-btn menu-btn"
+              type="button"
+              aria-label="Abrir menu"
+              aria-expanded="false"
+              aria-controls="mobileNav"
+            >
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav id="mobileNav" class="mobile-nav" aria-label="Menu mobile">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#experiencia">Experiência</a>
+        <a href="index.html#formacao">Formação</a>
+        <a href="index.html#projetos">Projetos</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container">
+          <a href="index.html#projetos" class="back-link">
+            ← Voltar para o portfólio
+          </a>
+          <h1 class="hero-title">Indicadores para Nelogica Profit</h1>
+          <p class="hero-description">
+            Coleção de regras de coloração, indicadores técnicos e robôs
+            desenvolvidos em NTSL para auxiliar operadores na leitura de
+            tendência, identificação de gatilhos e tomada de decisão em day
+            trade e swing trade.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="https://github.com/marcelosantanamartins/NTSL"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Ver repositório completo no GitHub
+            </a>
+          </div>
+        </div>
       </section>
 
-      <section
-        class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 shadow-2xl border border-gray-200 dark:border-gray-700"
-      >
-        <h2
-          class="text-4xl font-extrabold gradient-border pb-4 mb-6 text-gray-800 dark:text-indigo-400 tracking-wide"
-        >
-          Download
-        </h2>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div
-            class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-600"
-          >
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fas fa-paintbrush text-3xl text-indigo-600 dark:text-indigo-400"></i>
-                <h3
-                  class="text-2xl font-semibold text-gray-800 dark:text-gray-200"
-                >
-                  Coloração de candles
-                </h3>
-              </div>
-              <a
-                href="#"
-                class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-500 transition-colors"
-              >
-                Download
-              </a>
-            </div>
-            <div
-              class="mb-4 h-64 bg-gray-200 dark:bg-gray-600 rounded-lg cursor-pointer"
-              onclick="openModal('coloracao-candles')"
-            >
-              <img
-                src="./assets/img/coloracao-candles.png"
-                alt="Coloração de candles"
-                class="w-full h-full object-cover rounded-lg"
-              >
-            </div>
-            <details>
-              <summary class="text-lg font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer hover:underline">
-                Ver descrição
-              </summary>
-              <p class="text-gray-600 dark:text-gray-300 mt-2 mb-0">
-                Este indicador permite criar coloração de candles de acordo com a tendência de alta ou baixa. Ele poderá pintar 
-                também os candles gatilhos de compra e venda e mudar a coloração de candles em andamento, colocando uma cor diferente
-                quando estiverem acima ou abaixo dos seus 50%.
-              </p>
-            </details>
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label">Downloads & Código</span>
+            <h2 class="section-title">Módulos disponíveis</h2>
           </div>
-          <div
-            class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-600"
-          >
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fas fa-arrow-trend-up text-3xl text-indigo-600 dark:text-indigo-400"></i>
-                <h3
-                  class="text-2xl font-semibold text-gray-800 dark:text-gray-200"
+
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-body">
+                <div class="project-top">
+                  <span class="project-tag">Coloração</span>
+                </div>
+                <h3 class="project-title">Coloração de Candles</h3>
+                <div
+                  class="preview-box"
+                  onclick="openLightbox('./assets/img/coloracao-candles.png')"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Ampliar imagem de Coloração de Candles"
                 >
-                  Indicador de gatilhos
-                </h3>
+                  <img
+                    src="./assets/img/coloracao-candles.png"
+                    alt="Exemplo visual da regra de coloração de candles no Nelogica Profit"
+                  />
+                </div>
+                <p class="project-desc">
+                  Cria coloração de candles de acordo com a tendência de alta ou
+                  baixa, destaca candles gatilhos de compra e venda e altera a
+                  cor de candles em andamento acima ou abaixo dos 50%.
+                </p>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/marcelosantanamartins/NTSL/tree/main/Coloracao"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    Acessar no GitHub →
+                  </a>
+                </div>
               </div>
-              <a
-                href="#"
-                class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-500 transition-colors"
-              >
-                Download
-              </a>
-            </div>
-            <p class="text-gray-600 dark:text-gray-300 mb-0">
-              Aumento na Cobertura de Testes
-            </p>
-          </div>
-          <div
-            class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-600"
-          >
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fas fa-rocket text-3xl text-indigo-600 dark:text-indigo-400"></i>
-                <h3
-                  class="text-2xl font-semibold text-gray-800 dark:text-gray-200"
-                >
-                  100+
-                </h3>
+            </article>
+
+            <article class="project-card">
+              <div class="project-body">
+                <div class="project-top">
+                  <span class="project-tag">Indicadores</span>
+                </div>
+                <h3 class="project-title">Indicadores Técnicos</h3>
+                <p class="project-desc">
+                  Indicadores customizados em NTSL para identificação de
+                  gatilhos, níveis relevantes e suporte visual diretamente no
+                  gráfico do Profit.
+                </p>
+                <div class="project-techs">
+                  <span class="tech-chip">NTSL</span>
+                  <span class="tech-chip">Nelogica Profit</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/marcelosantanamartins/NTSL/tree/main/Indicadores"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    Acessar no GitHub →
+                  </a>
+                </div>
               </div>
-              <a
-                href="#"
-                class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-500 transition-colors"
-              >
-                Download
-              </a>
-            </div>
-            <p class="text-gray-600 dark:text-gray-300 mb-0">
-              Casos de Teste Automatizados
-            </p>
+            </article>
+
+            <article class="project-card">
+              <div class="project-body">
+                <div class="project-top">
+                  <span class="project-tag">Automação</span>
+                </div>
+                <h3 class="project-title">Robôs & Estratégias</h3>
+                <p class="project-desc">
+                  Estratégias automatizadas em NTSL para execução e backtest de
+                  regras operacionais dentro da plataforma Nelogica Profit.
+                </p>
+                <div class="project-techs">
+                  <span class="tech-chip">NTSL</span>
+                  <span class="tech-chip">Backtest</span>
+                  <span class="tech-chip">Automação</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/marcelosantanamartins/NTSL/tree/main/Robos"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    Acessar no GitHub →
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
     </main>
 
-    <div id="modal" class="fixed inset-0 bg-black bg-opacity-75 hidden flex items-center justify-center z-50">
-      <div class="relative bg-white dark:bg-gray-800 p-4 rounded-lg max-w-4xl max-h-[90vh] overflow-auto">
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+      <div class="lightbox-inner">
         <button
-          onclick="closeModal()"
-          class="absolute top-2 right-2 text-gray-600 dark:text-gray-200 hover:text-gray-800 dark:hover:text-white"
+          type="button"
+          class="lightbox-close"
+          onclick="closeLightbox()"
+          aria-label="Fechar imagem"
         >
-          <i class="fas fa-times text-2xl"></i>
+          ×
         </button>
-        <img id="modal-image" src="" alt="Imagem em tamanho real" class="w-full h-auto">
+        <img id="lightboxImg" src="" alt="Visualização ampliada" />
       </div>
     </div>
 
-    <div id="footer-container"></div>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Marcelo Santana Martins. Todos os direitos reservados.</p>
+        <div class="footer-links">
+          <a href="index.html">Início</a>
+          <a
+            href="https://www.linkedin.com/in/marcelo-santana-martins/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn</a
+          >
+          <a
+            href="https://github.com/marcelosantanamartins"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </div>
+      </div>
+    </footer>
 
+    <script src="script.js"></script>
     <script>
-      fetch("header.html")
-        .then((response) => response.text())
-        .then((data) => {
-          document.getElementById("header-container").innerHTML = data;
-        });
+      function openLightbox(src) {
+        const lb = document.getElementById("lightbox");
+        const img = document.getElementById("lightboxImg");
+        img.src = src;
+        lb.classList.add("is-open");
+      }
 
-      fetch("footer.html")
-        .then((response) => response.text())
-        .then((data) => {
-          document.getElementById("footer-container").innerHTML = data;
-          initializeTheme();
-        });
-
-      function initializeTheme() {
-        const themeToggle = document.getElementById("theme-toggle");
-        const themeIcon = document.getElementById("theme-icon");
-
-        let currentTheme = localStorage.getItem("theme");
-        if (!currentTheme) {
-          currentTheme = "dark";
-          localStorage.setItem("theme", "dark");
+      function closeLightbox(event) {
+        if (!event || event.target.id === "lightbox") {
+          document.getElementById("lightbox").classList.remove("is-open");
         }
-
-        if (currentTheme === "dark") {
-          document.documentElement.classList.add("dark");
-          themeIcon.classList.remove("fa-moon");
-          themeIcon.classList.add("fa-sun");
-        } else {
-          document.documentElement.classList.remove("dark");
-          themeIcon.classList.remove("fa-sun");
-          themeIcon.classList.add("fa-moon");
-        }
-
-        themeToggle.addEventListener("click", () => {
-          document.documentElement.classList.toggle("dark");
-          if (document.documentElement.classList.contains("dark")) {
-            themeIcon.classList.remove("fa-moon");
-            themeIcon.classList.add("fa-sun");
-            localStorage.setItem("theme", "dark");
-          } else {
-            themeIcon.classList.remove("fa-sun");
-            themeIcon.classList.add("fa-moon");
-            localStorage.setItem("theme", "light");
-          }
-        });
       }
 
-      function openModal(imageId) {
-        const modal = document.getElementById("modal");
-        const modalImage = document.getElementById("modal-image");
-        modalImage.src = `./assets/img/${imageId}.png`;
-        modal.classList.remove("hidden");
-      }
-
-      function closeModal() {
-        const modal = document.getElementById("modal");
-        modal.classList.add("hidden");
-      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
     </script>
   </body>
 </html>
